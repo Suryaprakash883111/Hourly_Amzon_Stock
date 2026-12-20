@@ -6,19 +6,18 @@ WORKDIR /app
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
 
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    build-essential \
-    && rm -rf /var/lib/apt/lists/*
+COPY requirements-docker.txt .
 
-COPY requirements.txt .
+# Install CPU-only PyTorch
+RUN pip install --no-cache-dir \
+    --index-url https://download.pytorch.org/whl/cpu \
+    torch
 
-RUN pip install --no-cache-dir --upgrade pip \
-    && pip install --no-cache-dir -r requirements.txt
+# Install remaining Python dependencies
+RUN pip install --no-cache-dir -r requirements-docker.txt
 
-COPY src/ ./src/
-COPY config/ ./config/
-COPY artifacts/ ./artifacts/
-COPY features.db ./
-COPY pyproject.toml README.md ./
+COPY . .
+
+RUN mkdir -p artifacts
 
 CMD ["python", "-m", "src.inference_pipeline"]
