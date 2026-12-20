@@ -1,23 +1,19 @@
 
-FROM python:3.12-slim
+# Amazon Stock Prediction Dashboard
+FROM nginx:alpine
 
-WORKDIR /app
+# Set working directory
+WORKDIR /usr/share/nginx/html
 
-ENV PYTHONDONTWRITEBYTECODE=1
-ENV PYTHONUNBUFFERED=1
+# Remove default Nginx web page
+RUN rm -rf ./*
 
-COPY requirements-docker.txt .
+# Copy dashboard HTML and supporting data files
+COPY docs/index.html ./index.html
+COPY docs/data/ ./data/
 
-# Install CPU-only PyTorch
-RUN pip install --no-cache-dir \
-    --index-url https://download.pytorch.org/whl/cpu \
-    torch
+# Expose web application port
+EXPOSE 80
 
-# Install remaining Python dependencies
-RUN pip install --no-cache-dir -r requirements-docker.txt
-
-COPY . .
-
-RUN mkdir -p artifacts
-
-CMD ["python", "-m", "src.inference_pipeline"]
+# Start Nginx in foreground
+CMD ["nginx", "-g", "daemon off;"]
