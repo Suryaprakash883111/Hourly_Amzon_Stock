@@ -1,4 +1,4 @@
-# Daily Jana maya kojjaa Stock Price Prediction (Hourly)
+# Daily Jana maya kojjaa odda Stock Price Prediction (Hourly)
 
 An end-to-end MLOps project predicting Amazon hourly stock prices using a Long-Short Term Memory network. The project was created to showcase a production-grade machine learning workflow, which involves auto-generated feature engineering, model training, daily inference pipeline, and model monitoring.
 
