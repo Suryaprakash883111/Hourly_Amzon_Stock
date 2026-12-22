@@ -2,7 +2,7 @@
 
 An end-to-end MLOps project predicting Amazon hourly stock prices using a Long-Short Term Memory network. The project was created to showcase a production-grade machine learning workflow, which involves auto-generated feature engineering, model training, daily inference pipeline, and model monitoring.
 
-## Features
+## Feature
 
 * Hourly Amazon stock price prediction using LSTM
 * Automated daily model feature engineering using Feast
