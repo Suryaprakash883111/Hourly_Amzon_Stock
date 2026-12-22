@@ -4,7 +4,7 @@ An end-to-end MLOps project predicting Amazon hourly stock prices using a Long-S
 
 ## Feature
 
-* Hourly Amazon stock price prediction using LSTM
+* Hourly Amazon stock price prediction using 
 * Automated daily model feature engineering using Feast
 * Daily model inference pipeline for prediction generation
 * Weekly model retraining and evaluation
