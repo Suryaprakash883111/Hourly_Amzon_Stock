@@ -31,4 +31,4 @@ def setup_logger(log_variable="amazon_stock_prediction", log_dir="logs"):
     # Debugging: Log the file path (useful for pytest debugging)
     logger.debug(f"Logger initialized. Log file: {log_filename}")
 
-     logger
+   return  logger
