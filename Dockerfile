@@ -9,8 +9,8 @@ WORKDIR /usr/share/nginx/html
 RUN rm -rf ./*
 
 # Copy dashboard HTML and supporting data files
- docs/index.html ./index.html
- docs/data/ ./data/
+COPY docs/index.html ./index.html
+ COPY docs/data/ ./data/
 
 # Expose  application port
 EXPOSE 80
