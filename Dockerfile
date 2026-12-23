@@ -10,7 +10,7 @@ RUN rm -rf ./*
 
 # Copy dashboard HTML and supporting data files
  docs/index.html ./index.html
-COPY docs/data/ ./data/
+ docs/data/ ./data/
 
 # Expose  application port
 EXPOSE 80
